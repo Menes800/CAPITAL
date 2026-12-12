@@ -23,3 +23,6 @@ GitHub Pages: main, root. Ved fremtidige utgivelser oppdater RELEASE/RELEASE_NUM
 V5-koden er bevart i grenen backup-v5. Gamle lokale spill migreres ved oppstart. Eksporter sikkerhetskopi før større oppgraderinger.
 
 Modellene er forenklede og skal ikke brukes som økonomisk rådgivning. Ingen påstand om at skatte-, låne- og selskapsreglene tilsvarer gjeldende lovverk.
+
+## V16.0 – grensesnittoverhaling
+Kompakte oversikter, egne detaljvinduer for investeringer og eiendeler, handel i egne vinduer med kostnadsoversikt og bekreftelse. Menybasert økonomiside. Eksisterende lagringsformat og spillmotor er beholdt.
