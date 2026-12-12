@@ -26,3 +26,6 @@ Modellene er forenklede og skal ikke brukes som økonomisk rådgivning. Ingen p�
 
 ## V16.0 – grensesnittoverhaling
 Kompakte oversikter, egne detaljvinduer for investeringer og eiendeler, handel i egne vinduer med kostnadsoversikt og bekreftelse. Menybasert økonomiside. Eksisterende lagringsformat og spillmotor er beholdt.
+
+## V20.0
+Fem faner, innstillinger via tannhjul, balanserte økonomiske modeller, veiledning, personlige mål, favoritter, automatisk sparing og nedbetaling, statistikk i nominelle og inflasjonsjusterte kroner. V16 er bevart i backup-v16. Eldre lagringer sikkerhetskopieres før migrering. Motor (engine.js), grensesnitt (app.js) og stil (style.css) er separate. Oppdater version.json, RELEASE og versjonerte ressurser/service worker ved nye utgivelser.
