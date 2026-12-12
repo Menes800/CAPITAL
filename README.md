@@ -29,3 +29,6 @@ Kompakte oversikter, egne detaljvinduer for investeringer og eiendeler, handel i
 
 ## V20.0
 Fem faner, innstillinger via tannhjul, balanserte økonomiske modeller, veiledning, personlige mål, favoritter, automatisk sparing og nedbetaling, statistikk i nominelle og inflasjonsjusterte kroner. V16 er bevart i backup-v16. Eldre lagringer sikkerhetskopieres før migrering. Motor (engine.js), grensesnitt (app.js) og stil (style.css) er separate. Oppdater version.json, RELEASE og versjonerte ressurser/service worker ved nye utgivelser.
+
+## V21.3 – finansiering, gjeld og design
+Ny startøkonomi (normal 25 000 kr, månedlige budsjettutgifter 23 000 kr), lengre karrierestige og uforutsette utgifter. Valgfri egenkapital/løpetid ved eiendom, egen bolig, bil, bedrift og oppkjøp. Gjeldsregister med ekstra avdrag, automatikk, låneomlegging og refinansiering av eiendom. Tickermerker for 36 instrumenter, nye menyikoner og CAPITAL-logo. Gamle lagringer sikkerhetskopieres separat før migrering. Historiske avdrag før V21 kan ikke rekonstrueres. V20 er bevart i backup-v20. Alle økonomiske regler er forenklede spillregler.
