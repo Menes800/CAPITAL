@@ -32,3 +32,6 @@ Fem faner, innstillinger via tannhjul, balanserte økonomiske modeller, veiledni
 
 ## V21.3 – finansiering, gjeld og design
 Ny startøkonomi (normal 25 000 kr, månedlige budsjettutgifter 23 000 kr), lengre karrierestige og uforutsette utgifter. Valgfri egenkapital/løpetid ved eiendom, egen bolig, bil, bedrift og oppkjøp. Gjeldsregister med ekstra avdrag, automatikk, låneomlegging og refinansiering av eiendom. Tickermerker for 36 instrumenter, nye menyikoner og CAPITAL-logo. Gamle lagringer sikkerhetskopieres separat før migrering. Historiske avdrag før V21 kan ikke rekonstrueres. V20 er bevart i backup-v20. Alle økonomiske regler er forenklede spillregler.
+
+## V22.0 – oversikt og navigering
+Ny forside med tilgjengelige penger, formue og gjeld, månedlig prognose for inntekter/utgifter og handlingssnarveier. Tydelig investeringsmeny, Penger og Jobb og liv, samt mørk blå, lys og grønn fargeprofil. Økonomimotor og lagringsformat uendret. Prognosen utelater uforutsette utgifter og variable investeringshendelser; siste måneds kontantendring vises separat.
