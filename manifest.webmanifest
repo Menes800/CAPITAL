@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "CAPITAL – Investor Simulator",
+  "short_name": "CAPITAL",
+  "description": "Realistisk investeringsspill med fiktive penger.",
+  "lang": "nb",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0b1715",
+  "background_color": "#0b1715",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
