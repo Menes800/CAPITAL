@@ -2,18 +2,24 @@
 Realistic Investment Simulator
 
 
-## CAPITAL V5.0
-Norsk, mobiltilpasset investeringssimulator med fiktive penger.
-
-- 10 aksjer og fond, kurtasje, utbytte, kvartalsrapporter og P/E.
-- 4 typer utleieboliger, boliglån, leieinntekter, vedlikehold og ledighet.
-- 3 typer bedrifter med oppstart, vekst, driftsresultat og salg.
-- Privatøkonomi, sparing, forbrukslån, rente, inflasjon og nyheter.
-- Formuesmål, porteføljefordeling og historisk regnskap.
-- Lokal lagring, eksport/import og klargjort for hjemskjerm.
+## CAPITAL V15.0
 
 Spill: https://menes800.github.io/CAPITAL/
 
-GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root).
+Gratis mobiltilpasset investeringssimulator. Ingen database, betalte API-er eller ekte penger.
 
-Ingen byggprosess, server, database eller API-nøkkel nødvendig. Alle priser, selskaper, skattesatser og regler er simulerte eller forenklede. Bruk Økonomi → Eksporter lagring for sikkerhetskopi.
+### Nytt i V6–V15
+- Betalingsstans, gjeldsoppgjør og lånesperre; tre lokale lagringsplasser og vanskelighetsgrader.
+- Karriere, studier, jobbsøking, pensjon, generasjoner, bil, egen bolig og budsjett.
+- 34 instrumenter fra start, to senere børsnoteringer, avnotering, søk, sektorer og automatisk investering.
+- Seks utleie-/næringseiendomstyper, oppussing, refinansiering, kontrakter og byggeprosjekter.
+- Bedriftsutvikling, ansatte, utstyr, markedsføring, oppkjøp, holding, selskapsreserve og lån.
+- Konjunkturer, valutaeksponering, årsrapporter og risikonøkkeltall.
+- Nyheter → Sjekk etter oppdateringer, lokal lagring, import/eksport og støtte for hjemskjerm.
+
+### Publisering
+GitHub Pages: main, root. Ved fremtidige utgivelser oppdater RELEASE/RELEASE_NUMBER i index.html, version.json og cacheversjonen i sw.js.
+
+V5-koden er bevart i grenen backup-v5. Gamle lokale spill migreres ved oppstart. Eksporter sikkerhetskopi før større oppgraderinger.
+
+Modellene er forenklede og skal ikke brukes som økonomisk rådgivning. Ingen påstand om at skatte-, låne- og selskapsreglene tilsvarer gjeldende lovverk.
