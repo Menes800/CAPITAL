@@ -1,0 +1,2 @@
+# CAPITAL
+Realistic Investment Simulator
