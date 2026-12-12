@@ -1,5 +1,5 @@
 {
-  "version": "15.0",
-  "build": 1500,
-  "notes": "Fulloppgradering med betalingsstans, liv, investeringer, eiendom, selskaper og oppdateringsknapp."
+  "version": "16.0",
+  "build": 1600,
+  "notes": "Nytt mobilgrensesnitt, kompakte oversikter, egne detalj- og beslutningsvinduer."
 }
