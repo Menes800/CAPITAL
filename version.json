@@ -1,5 +1,5 @@
 {
-  "version": "26.0",
-  "build": 2600,
-  "notes": "Ombygd holding, flere spareavtaler, eiendomsøkonomi, separate årsrapporter, kjøpekraft og spilleanalyse."
+  "version": "26.1",
+  "build": 2601,
+  "notes": "Holding: månedsprognose, kontoavstemming, inntektskilder, direkte menyer, kapitalinnskudd og overskuddsbasert autopilot."
 }
