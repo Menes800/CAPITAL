@@ -1,5 +1,5 @@
 {
-  "version": "30.7",
-  "build": 3007,
-  "notes": "Korrekt opptjent overskudd i datterselskaper, driftsbuffer, redningsmeny, samordnet autopilot og spareavtaler, holding som hovedmeny, månedsøkonomi, karriere og kalkulator."
+  "version": "31.0",
+  "build": 3100,
+  "notes": "Konsernoverhaling: kapitalbasert autopilot, porteføljefordeling, oppkjøp og utleie innenfor fullmakt, vekstreserve, månedlig lederrapport og samlet konsernregnskap."
 }
