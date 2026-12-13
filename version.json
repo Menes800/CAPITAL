@@ -1,5 +1,5 @@
 {
-  "version": "26.1",
-  "build": 2601,
-  "notes": "Holding: månedsprognose, kontoavstemming, inntektskilder, direkte menyer, kapitalinnskudd og overskuddsbasert autopilot."
+  "version": "26.6",
+  "build": 2606,
+  "notes": "Holding: konsernbank, kapital og utbytte, lederfullmakter, selskapsstyring, interne lån, kalkulator, balanse og konsernanalyse."
 }
