@@ -1,5 +1,5 @@
 {
-  "version": "30.0",
-  "build": 3000,
-  "notes": "Felles kalkulator, kompakt handel, enklere holding, generasjonsskifte og forbedret konsernregnskap."
+  "version": "30.7",
+  "build": 3007,
+  "notes": "Korrekt opptjent overskudd i datterselskaper, driftsbuffer, redningsmeny, samordnet autopilot og spareavtaler, holding som hovedmeny, månedsøkonomi, karriere og kalkulator."
 }
