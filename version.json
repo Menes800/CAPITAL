@@ -1,5 +1,5 @@
 {
-  "version": "31.0",
-  "build": 3100,
-  "notes": "Konsernoverhaling: kapitalbasert autopilot, porteføljefordeling, oppkjøp og utleie innenfor fullmakt, vekstreserve, månedlig lederrapport og samlet konsernregnskap."
+  "version": "40.0",
+  "build": 4000,
+  "notes": "Ny spillkjerne: likviditetsredning, felles bufferregler, jobbtilbud og fagutdanning, bedrifter med anbud og lokale ledere, styremandat, organisasjonskapasitet, vedlikehold og rebalansering."
 }
