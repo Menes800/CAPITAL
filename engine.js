@@ -154,7 +154,7 @@ function engine(){
  function runPlans(g,owner){
   if(g.insolvent||owner==="holding"&&(!g.holding||g.holdco.reserve<0))return 0;let spent=0;
   for(const p of g.plans.filter(x=>x.owner===owner&&x.active&&g.months%x.every===0)){
-   let available=owner==="private"?Math.max(0,g.cash-(expenses(g)+loans(g).filter(l=>!l.corporate).reduce((n,l)=>n+l.term,0))*p.buffer):Math.max(0,g.holdco.reserve-(g.holdco.growthFund||0)-Math.max(holdingBuffer(g),p.buffer*(450+(g.holdco.manager==="junior"?1200:g.holdco.manager==="senior"?3500:0))*g.cpi));
+   let available=owner==="private"?Math.max(0,g.cash-(expenses(g)+loans(g).filter(l=>!l.corporate).reduce((n,l)=>n+l.term,0))*p.buffer):Math.max(0,g.holdco.reserve-(g.holdco.growthFund||0)-Math.max(g.holdco.manager==="off"?holdingBuffer(g):leaderCapital(g).floor,p.buffer*(450+(g.holdco.manager==="junior"?1200:g.holdco.manager==="senior"?3500:0))*g.cpi));
    let amount=Math.min(available,p.mode==="percent"?available*p.amount/100:p.amount),n=p.ticker==="BANK"?0:maxQty(amount,g.quotes[p.ticker]?.p||1),err="";
    if(p.ticker==="BANK"&&amount>=1)err=owner==="holding"?holdingMove(g,"save",amount):bank(g,"deposit",amount);else if(n>0)err=owner==="holding"?holdingTrade(g,p.ticker,n):trade(g,p.ticker,n);else err="Ikke nok fri kapital";
    if(!err)spent+=p.ticker==="BANK"?round(amount):n*g.quotes[p.ticker].p+fee(n*g.quotes[p.ticker].p);p.last=g.months;p.status=err||"Utført "+g.date;auditEvent(g,"auto:"+p.ticker,err||"OK");
@@ -165,7 +165,7 @@ function engine(){
  function propertyForecast(g,p){let a=P.find(x=>x[0]===p.type),rent=a[4]*g.cpi*(p.rentFactor||1)*(p.condition||1)*(1+(p.improvement||0)/Math.max(1,g.housing[p.type])*.5)*(p.lease>0?.95:1-Math.min(.45,.07+Math.max(0,(p.rentFactor||1)-1)*1.2)),operating=a[5]*g.cpi,interest=p.loan*mortgageRate(g)/1200,principal=Math.max(0,payment(p.loan,mortgageRate(g),p.months)-interest),repair=850*g.cpi,tax=Math.max(0,rent-operating-interest-repair)*.22;return {rent,operating,interest,principal,repair,tax,flow:rent-operating-interest-principal-repair-tax}}
 
 
- function mandateDefaults(){return {limit:50000,customer:true,repair:true,invest:30,debt:25,growth:25,payout:0,payback:60,rebal:false,targetStock:60,deploy:15,buyStocks:true,buyBusiness:false,buyProperty:false,sellLoss:false,finance:false,lease:true}}
+ function mandateDefaults(){return {limit:50000,customer:true,repair:true,invest:30,debt:25,growth:25,payout:0,payback:120,rebal:false,targetStock:60,deploy:15,buyStocks:true,buyBusiness:false,buyProperty:false,sellLoss:false,finance:false,lease:true}}
  function subDefaults(){return {leader:"group",distribution:80,buffer:.8,develop:true,customer:true}}
  function leaderLog(g,company,action,cost,why){let h=g.holdco;h.decisions.push({date:g.date,company,action,cost:round(cost),why});h.decisions=h.decisions.slice(-500);auditEvent(g,"leder:"+action,why)}
  function setMandate(g,m){let n={...g.holdco.mandate,...m};if(!g.holding||!Number.isFinite(n.limit)||n.limit<0||n.limit>1e9||!Number.isFinite(n.payback)||n.payback<12||n.payback>180||!Number.isFinite(n.targetStock)||n.targetStock<0||n.targetStock>100||!Number.isFinite(n.deploy)||n.deploy<0||n.deploy>50||["buyStocks","buyBusiness","buyProperty","sellLoss","finance","lease"].some(k=>typeof n[k]!=="boolean")||["invest","debt","growth","payout"].some(k=>!Number.isFinite(n[k])||n[k]<0||n[k]>100)||n.invest+n.debt+n.growth+n.payout>100)return "Ugyldig mandat. Fordelingen kan ikke overstige 100 %.";g.holdco.mandate=n;return ""}
@@ -191,7 +191,7 @@ function engine(){
   const add=(kind,id,label,cost,flow,equity,years)=>{
    if(!Number.isFinite(cost)||cost<=0||!Number.isFinite(flow)||flow<=0)return;
    let incremental=flow-cost*rate,months=incremental>0?cost/incremental:Infinity;
-   if(!Number.isFinite(months)||months>m.payback)return;
+   if(!Number.isFinite(months)||(kind==="property"?flow/cost*1200<3:months>m.payback))return;
    rows.push({kind,id,label,cost,flow:incremental,months,equity,years,allowed:cost<=m.limit,affordable:cost<=cap.growth+cap.unassigned});
   };
   if(h.autoDevelop)for(let b of g.biz.filter(b=>b.group&&b.policy?.leader!=="manual"&&b.policy?.develop!==false&&b.level<5&&b.months>=6&&b.average>0)){
@@ -221,7 +221,7 @@ function engine(){
   }return {spent,actions};
  }
  function allocateHolding(g,planSpend=0){
-  let h=g.holdco,m=h.mandate,cap=leaderCapital(g),before=h.decisions.length,actions=0,invested=0,reasons=[];
+  let h=g.holdco,m=h.mandate,cap=leaderCapital(g),actions=0,invested=0,reasons=[];
   let operatingBudget=Math.min(cap.flow,cap.unassigned),budget=Math.min(cap.unassigned,Math.max(operatingBudget,Math.max(0,cap.capitalBudget-planSpend)));
   let active=h.manager!=="off"&&!g.insolvent;
   if(active&&m.lease){for(let p of g.props.filter(p=>p.group&&!p.autoLease)){p.autoLease=true;leaderLog(g,h.name,"Aktivert automatisk utleie",0,P.find(x=>x[0]===p.type)[1]);actions++}}
@@ -238,7 +238,7 @@ function engine(){
    let l=loans(g).filter(l=>l.corporate&&l.corporate===h).sort((a,b)=>b.rate-a.rate)[0];
    if(l&&debtBudget>=1){let n=Math.floor(Math.min(l.amount,debtBudget,loanFree(g,l,0))*100)/100;if(n>=1&&!repayLoan(g,l.id,n)){leaderLog(g,h.name,"Ekstra avdrag",n,l.label+" · høyeste rente");actions++}}
    // Accumulated growth reserve can fund a single large, explicitly permitted decision.
-   let candidate=leaderCandidates(g).find(x=>x.allowed&&x.cost<=Math.min(leaderCapital(g).growth,leaderCapital(g).free));
+   let candidate=leaderCandidates(g).find(x=>x.allowed&&x.cost<=Math.min(leaderCapital(g).growth,leaderCapital(g).free)&&(x.kind==="upgrade"||!holdingQuote(g,x.kind,x.id,x.equity,x.years).error));
    if(candidate){let q=candidate.kind==="upgrade"?null:holdingQuote(g,candidate.kind,candidate.id,candidate.equity,candidate.years);
     let additionalBuffer=q?q.term*3:0;
     if((!q||!q.error)&&leaderCapital(g).free>=candidate.cost+additionalBuffer){
@@ -285,7 +285,7 @@ function engine(){
   let h=g.holdco,admin=(450+(h.manager==="junior"?1200:h.manager==="senior"?3500:0))*g.cpi;
   let rents=0,propertyCosts=0,propertyDebt=0,subs=0,subCosts=0,subDistributions=0;
   for(const p of g.props.filter(p=>p.group)){let f=propertyForecast(g,p);rents+=f.rent;propertyCosts+=f.operating+f.repair+f.tax+f.interest;propertyDebt+=f.principal}
-  for(const b of g.biz.filter(b=>b.group)){let a=B.find(x=>x[0]===b.type),profit=b.months>0?b.average:(a[4]*.94-a[5])*g.cpi*.78,term=payment(b.companyLoan||0,g.rate+3,b.companyMonths||60),cash=profit-term;subs+=profit;subCosts+=term;let after=b.reserve+cash-subsidiaryBuffer(g,b);subDistributions+=Math.min(Math.max(0,after),Math.max(0,cash),Math.max(0,(b.earned||0)+cash))*((b.policy?.distribution??80)/100)}
+  for(const b of g.biz.filter(b=>b.group)){let a=B.find(x=>x[0]===b.type),profit=b.monthRecords?.length?b.average:(a[4]*(1+(b.level-1)*.38)*(b.months>=12?1:.94)-a[5]*(1+(b.level-1)*.34))*g.cpi*.78,term=payment(b.companyLoan||0,g.rate+3,b.companyMonths||60),cash=profit-term;subs+=profit;subCosts+=term;let after=b.reserve+cash-subsidiaryBuffer(g,b);subDistributions+=Math.min(Math.max(0,after),Math.max(0,cash),Math.max(0,(b.earned||0)+cash))*((b.policy?.distribution??80)/100)}
   let bankInterest=(h.bank||0)*savingsRate(g)*.78/1200;let dividends=Object.entries(h.hold).reduce((n,[id,p])=>n+p.qty*g.quotes[id].p*(A.find(a=>a[0]===id)?.[6]||0)*.78/12,0),interestIncome=Math.max(0,h.reserve)*Math.max(0,savingsRate(g)-.5)*.78/1200,loanTerm=payment(h.loan,g.rate+4,h.loanMonths),income=rents+subDistributions+dividends+interestIncome,cost=admin+propertyCosts+propertyDebt+loanTerm;
   return {rents,propertyCosts,propertyDebt,subs,subCosts,subDistributions,dividends,interestIncome,bankInterest,admin,loanTerm,income,cost,flow:income-cost,consolidatedFlow:rents+subs+dividends+interestIncome-cost-subCosts};
  }
@@ -323,7 +323,7 @@ function engine(){
    if(b.distress>=4){let loss=Math.min(0,b.reserve)-(b.companyLoan||0);h.reserve+=loss;entry(g,"holding","capitalLoss",loss);if(b.financeLoan>0){g.loan+=b.financeLoan;g.consumerMonths=60}delete h.internal[b.id];delete h.internalTerms[b.id];g.biz=g.biz.filter(x=>x.id!==b.id);log(g,"Datterselskap avviklet",b.name+" hadde fire måneder med udekket kapitalbehov.","bedrift");continue}
    let excess=Math.max(0,b.reserve-reserve);
    
-   serviceInternal(g,b,reserve);excess=Math.max(0,b.reserve-reserve);let n=Math.min(subDistributable(g,b),Math.max(0,b.last-payment(b.companyLoan||0,g.rate+3,b.companyMonths||60)))*(b.policy.distribution/100);if(n>0)distributeSub(g,b,n)
+   serviceInternal(g,b,reserve);excess=Math.max(0,b.reserve-reserve);if(h.manager!=="off"&&b.policy.leader!=="manual"&&b.companyLoan>0&&h.mandate.debt>0){let n=Math.floor(Math.min(b.companyLoan,excess,Math.max(0,b.last)*h.mandate.debt/100,h.mandate.limit)*100)/100;if(n>=1&&!repayLoan(g,"company:"+b.id,n)){leaderLog(g,b.name,"Ekstra avdrag i datterselskap",n,"Gjeldsmandat og selskapets egen reserve")}}let n=Math.min(subDistributable(g,b),Math.max(0,b.last-payment(b.companyLoan||0,g.rate+3,b.companyMonths||60)))*(b.policy.distribution/100);if(n>0)distributeSub(g,b,n)
 
   }
   target=holdingBuffer(g);restoreBank(g,target);if(h.reserve<target&&holdingStockVal(g)>0)liquidateForBuffer(g,target);
