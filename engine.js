@@ -212,12 +212,12 @@ function engine(){
  function leaderPortfolio(g,budget){let h=g.holdco,m=h.mandate;
   let targets=h.strategy==="safe"?[["OBL",.7],["GLB",.3]]:h.strategy==="growth"?[["GLB",.45],["EMF",.3],["NEN",.15],["FJB",.1]]:[["GLB",.6],["OBL",.3],["NEN",.1]];
   if(m.rebal){let stock=m.targetStock/100;targets=[["GLB",stock*.8],["EMF",stock*.2],["OBL",1-stock]].filter(x=>x[1]>0)}
-  let total=holdingStockVal(g)+budget,spent=0,actions=0;
+  let total=holdingStockVal(g)+budget,spent=0,actions=0,used=new Set();
   for(let k=0;k<targets.length&&budget-spent>=10;k++){
-   let rank=targets.map(([id,w])=>({id,need:Math.max(0,total*w-(h.hold[id]?.qty||0)*g.quotes[id].p)})).filter(x=>x.need>0&&!g.quotes[x.id].failed).sort((a,b)=>b.need-a.need);
+   let rank=targets.map(([id,w])=>({id,need:Math.max(0,total*w-(h.hold[id]?.qty||0)*g.quotes[id].p)})).filter(x=>x.need>0&&!used.has(x.id)&&!g.quotes[x.id].failed).sort((a,b)=>b.need-a.need);
    let t=rank.find(t=>maxQty(Math.min(t.need,budget-spent,m.limit),g.quotes[t.id].p)>0);if(!t)break;
    let n=maxQty(Math.min(t.need,budget-spent,m.limit),g.quotes[t.id].p),v=n*g.quotes[t.id].p,cost=v+fee(v);
-   if(holdingTrade(g,t.id,n))break;spent+=cost;actions++;leaderLog(g,h.name,"Kjøpt "+t.id,cost,"Målvekt og fri kapital innenfor mandat");
+   if(holdingTrade(g,t.id,n))break;used.add(t.id);spent+=cost;actions++;leaderLog(g,h.name,"Kjøpt "+t.id,cost,"Målvekt og fri kapital innenfor mandat");
   }return {spent,actions};
  }
  function allocateHolding(g,planSpend=0){
@@ -233,7 +233,7 @@ function engine(){
   }
   if(active){
    cap=leaderCapital(g);operatingBudget=Math.min(cap.flow,cap.unassigned);budget=Math.min(cap.unassigned,Math.max(operatingBudget,Math.max(0,cap.capitalBudget-planSpend)));
-   if(h.autoDevelop||m.buyBusiness||m.buyProperty)h.growthFund=Math.min(cap.free,cap.growth+budget*m.growth/100);else h.growthFund=0;
+   let growthEnabled=m.buyBusiness||m.buyProperty||h.autoDevelop&&g.biz.some(b=>b.group&&b.level<5&&b.policy?.leader!=="manual"&&b.policy?.develop!==false);if(growthEnabled)h.growthFund=Math.min(cap.free,cap.growth+budget*m.growth/100);else h.growthFund=0;
    let debtBudget=Math.min(Math.max(0,cap.unassigned-(h.growthFund-cap.growth)),operatingBudget*m.debt/100,m.limit);
    let l=loans(g).filter(l=>l.corporate&&l.corporate===h).sort((a,b)=>b.rate-a.rate)[0];
    if(l&&debtBudget>=1){let n=Math.floor(Math.min(l.amount,debtBudget,loanFree(g,l,0))*100)/100;if(n>=1&&!repayLoan(g,l.id,n)){leaderLog(g,h.name,"Ekstra avdrag",n,l.label+" · høyeste rente");actions++}}
@@ -245,7 +245,7 @@ function engine(){
      let err=candidate.kind==="upgrade"?upgradeBiz(g,candidate.id):holdingPurchase(g,candidate.kind,candidate.id,candidate.equity,candidate.years);
      if(!err){h.growthFund=Math.max(0,h.growthFund-candidate.cost);if(candidate.kind==="property"&&m.lease){let p=g.props.at(-1);p.autoLease=true}leaderLog(g,candidate.label,candidate.kind==="upgrade"?"Utvidet virksomhet":candidate.kind==="property"?"Kjøpt eiendom":candidate.kind==="acquire"?"Kjøpt selskap":"Etablert datterselskap",candidate.cost,"Anslått netto kontantbidrag "+money(candidate.flow)+"/mnd · tilbakebetaling "+Math.ceil(candidate.months)+" mnd");actions++}else reasons.push(err);
     }else reasons.push(q?.error||"Kjøpet krever større buffer etter finansiering.");
-   }else if(h.autoDevelop||m.buyBusiness||m.buyProperty){let rows=leaderCandidates(g);reasons.push(!rows.length?"Ingen selskaps- eller eiendomskjøp oppfyller avkastningskravet.":!rows.some(x=>x.allowed)?"Investeringsmulighetene overstiger lederens fullmakt.":"Bygger vekstreserve til neste lønnsomme investering.")}
+   }else if(growthEnabled){let rows=leaderCandidates(g);reasons.push(!rows.length?"Ingen selskaps- eller eiendomskjøp oppfyller avkastningskravet.":!rows.some(x=>x.allowed)?"Investeringsmulighetene overstiger lederens fullmakt.":"Bygger vekstreserve til neste lønnsomme investering.")}
    let now=leaderCapital(g),invest=m.buyStocks?Math.min(now.unassigned,Math.max(0,Math.max(operatingBudget*m.invest/100,cap.capitalBudget*m.invest/100)-planSpend),m.limit*Math.max(1,h.manager==="senior"?4:2),budget):0;
    if(invest>=10){let p=leaderPortfolio(g,invest);invested=p.spent;actions+=p.actions;if(!p.actions)reasons.push("Investeringsbeløpet dekker ikke en hel andel med kurtasje.")}
    else reasons.push(!m.buyStocks?"Automatiske verdipapirkjøp er slått av.":m.invest===0||m.limit===0?"Investeringsmandatet er null.":planSpend>0?"Spareavtalene har brukt investeringsbudsjettet.":cap.unassigned<=0?"Kontanter er bundet i reserve eller vekstkapital.":"For lite disponibelt investeringsbudsjett.");
