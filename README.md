@@ -35,3 +35,6 @@ Ny startøkonomi (normal 25 000 kr, månedlige budsjettutgifter 23 000 kr), leng
 
 ## V22.0 – oversikt og navigering
 Ny forside med tilgjengelige penger, formue og gjeld, månedlig prognose for inntekter/utgifter og handlingssnarveier. Tydelig investeringsmeny, Penger og Jobb og liv, samt mørk blå, lys og grønn fargeprofil. Økonomimotor og lagringsformat uendret. Prognosen utelater uforutsette utgifter og variable investeringshendelser; siste måneds kontantendring vises separat.
+
+## V23.7 – Konsern og strategi
+Separat konsernkonto, selskapskjøp og finansiering, interne kapitaloverføringer/lån, holdingportefølje, to ledertyper og tre strategier. Konsern med vedvarende underskudd avvikles; leder suspendert ved likviditetskrise. Generasjonsskifte beholder lønn, jobb, kompetanse og erfaring. Årsrapport stopper tiden 1. januar før månedsoppgjøret, og må godkjennes. Strategiske hendelser krever valg. Før/etter-beregning ved finansiering, aksjehandel og eiendomssalg. Fire hovedfaner; nyheter øverst. V22 sikkerhetskopiert på backup-v22. Første rapport fra migrert lagring dekker kun perioden etter oppgradering. Selskapsøkonomi og skatt er forenklede spillmodeller, ikke fullstendig konsernregnskap. Autopilot håndterer reserve, overskudd, gjeld og verdipapirer, men ikke alle driftsvalg. Historisk fullstendig kontantstrøm kan ikke rekonstrueres.
