@@ -1,5 +1,5 @@
 {
-  "version": "40.0",
-  "build": 4000,
-  "notes": "Ny spillkjerne: likviditetsredning, felles bufferregler, jobbtilbud og fagutdanning, bedrifter med anbud og lokale ledere, styremandat, organisasjonskapasitet, vedlikehold og rebalansering."
+  "version": "41.0",
+  "build": 4100,
+  "notes": "Reelle milepæler, korrekt totalgjeld, 150 års månedsdata, korrigert passiv kontantstrøm, kursmelding og gjeldsoppgjør."
 }

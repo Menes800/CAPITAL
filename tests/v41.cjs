@@ -1,0 +1,9 @@
+const fs=require("node:fs");const E=Function(fs.readFileSync(require("node:path").join(__dirname,"..","engine.js"),"utf8")+"\nreturn engine()")();
+const ok=(v,m)=>{if(!v)throw Error(m)};let seed=41000;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296};
+let g=E.initial("realistisk");g.cash=1.5e6;g.cpi=2;E.bank(g,"deposit",100);ok(g.realPeak<1e6&&!g.achievements.includes("realMillion"),"inflation milestone");g.cash=2.1e6;E.bank(g,"deposit",100);ok(g.achievements.includes("realMillion"),"real milestone");
+g=E.initial();g.cash=2e6;g.cpi=4;g.peak=9e6;g.monthly=[{real:800000}];g.annual=[{real:900000}];delete g.realPeak;let m=E.migrate(g);ok(m.realPeak===900000,"migration uses real history");
+g=E.initial("realistisk");g.cash=1e6;let skill=g.skill;ok(!E.course(g)&&g.skill-skill===4&&g.news[0].body.startsWith("4 kompetansepoeng"),"course label");
+g=E.initial();g.cash=5e6;ok(!E.holdingAction(g),"holding");ok(!E.holdingMove(g,"deposit",3e6),"deposit");ok(!E.holdingPurchase(g,"acquire","facility",100,5),"subsidiary");g.biz[0].companyLoan=50000;g.biz[0].companyMonths=60;g.biz[0].reserve+=50000;E.advance(g,30);ok(g.monthly.at(-1).debt===E.totalDebt(g)&&E.totalDebt(g)>0,"total debt");
+g=E.initial();g.cash=3e6;ok(!E.develop(g),"develop");g.developments[0].months=1;E.advance(g,30);ok(!g.developments.length&&Math.abs(g.lastPassive)<1000,"development proceeds not recurring");
+g=E.initial();g.cash=-100000;g.insolvent=true;g.jobResult={id:6,pending:true};E.settle(g);ok(!g.jobResult&&!g.insolvent,"stale offer after debt settlement");
+console.log("6 V41 checks passed");
