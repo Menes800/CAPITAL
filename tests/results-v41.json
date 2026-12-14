@@ -1,0 +1,279 @@
+{
+  "version": "41.0",
+  "sourceBaseline": "8ed2085df7024cb62ff2168ad65e1dcd068f1e0b",
+  "scenarios": [
+    {
+      "difficulty": "lett",
+      "strategy": "bank",
+      "seed": 41001,
+      "months": 1800,
+      "steps": 1951,
+      "reports": 150,
+      "gens": 3,
+      "stops": 0,
+      "decisions": 0,
+      "buys": 0,
+      "firstM": 98,
+      "real": 157779272,
+      "cash": 119999,
+      "debt": 0,
+      "properties": 0,
+      "biz": 0,
+      "holding": false,
+      "history": 1800,
+      "snap": {
+        "120": 1411268,
+        "360": 10203915,
+        "600": 21853785,
+        "1200": 67610474
+      },
+      "errors": []
+    },
+    {
+      "difficulty": "normal",
+      "strategy": "index",
+      "seed": 41002,
+      "months": 1800,
+      "steps": 1951,
+      "reports": 150,
+      "gens": 3,
+      "stops": 0,
+      "decisions": 0,
+      "buys": 1515,
+      "firstM": 116,
+      "real": 2314260375,
+      "cash": 156840,
+      "debt": 0,
+      "properties": 0,
+      "biz": 0,
+      "holding": false,
+      "history": 1800,
+      "snap": {
+        "120": 1161752,
+        "360": 15103670,
+        "600": 24763592,
+        "1200": 78185324
+      },
+      "errors": []
+    },
+    {
+      "difficulty": "realistisk",
+      "strategy": "index",
+      "seed": 41003,
+      "months": 1800,
+      "steps": 1951,
+      "reports": 150,
+      "gens": 3,
+      "stops": 0,
+      "decisions": 0,
+      "buys": 1546,
+      "firstM": 149,
+      "real": 1495507598,
+      "cash": 144237,
+      "debt": 0,
+      "properties": 0,
+      "biz": 0,
+      "holding": false,
+      "history": 1800,
+      "snap": {
+        "120": 673066,
+        "360": 7866508,
+        "600": 19516996,
+        "1200": 113842661
+      },
+      "errors": []
+    },
+    {
+      "difficulty": "normal",
+      "strategy": "property",
+      "seed": 41004,
+      "months": 1800,
+      "steps": 1973,
+      "reports": 150,
+      "gens": 3,
+      "stops": 0,
+      "decisions": 27,
+      "buys": 4,
+      "firstM": 136,
+      "real": 67392682,
+      "cash": 1021455,
+      "debt": 0,
+      "properties": 4,
+      "biz": 0,
+      "holding": false,
+      "history": 1800,
+      "snap": {
+        "120": 769841,
+        "360": 7658139,
+        "600": 16402717,
+        "1200": 41286023
+      },
+      "errors": []
+    },
+    {
+      "difficulty": "realistisk",
+      "strategy": "business",
+      "seed": 41005,
+      "months": 1800,
+      "steps": 1977,
+      "reports": 150,
+      "gens": 3,
+      "stops": 0,
+      "decisions": 35,
+      "buys": 12,
+      "firstM": 164,
+      "real": 34128649,
+      "cash": 755060,
+      "debt": 0,
+      "properties": 0,
+      "biz": 4,
+      "holding": false,
+      "history": 1800,
+      "snap": {
+        "120": 553339,
+        "360": 3606436,
+        "600": 9162120,
+        "1200": 18575218
+      },
+      "errors": []
+    },
+    {
+      "difficulty": "normal",
+      "strategy": "holding",
+      "seed": 41006,
+      "months": 1800,
+      "steps": 1951,
+      "reports": 150,
+      "gens": 3,
+      "stops": 0,
+      "decisions": 0,
+      "buys": 0,
+      "firstM": 171,
+      "real": 228574954,
+      "cash": 150945,
+      "debt": 0,
+      "properties": 0,
+      "biz": 0,
+      "holding": true,
+      "history": 1800,
+      "snap": {
+        "120": 555781,
+        "360": 6758109,
+        "600": 14375454,
+        "1200": 43763068
+      },
+      "errors": []
+    },
+    {
+      "difficulty": "lett",
+      "strategy": "index",
+      "seed": 41002,
+      "months": 1800,
+      "steps": 1951,
+      "reports": 150,
+      "gens": 3,
+      "stops": 0,
+      "decisions": 0,
+      "buys": 1503,
+      "firstM": 89,
+      "real": 9129721559,
+      "cash": 191174,
+      "debt": 0,
+      "properties": 0,
+      "biz": 0,
+      "holding": false,
+      "history": 1800,
+      "snap": {
+        "120": 1597825,
+        "360": 12896204,
+        "600": 19076061,
+        "1200": 596182231
+      },
+      "errors": []
+    },
+    {
+      "difficulty": "realistisk",
+      "strategy": "index",
+      "seed": 41002,
+      "months": 1800,
+      "steps": 1951,
+      "reports": 150,
+      "gens": 3,
+      "stops": 0,
+      "decisions": 0,
+      "buys": 1567,
+      "firstM": 147,
+      "real": 114447299,
+      "cash": 144893,
+      "debt": 0,
+      "properties": 0,
+      "biz": 0,
+      "holding": false,
+      "history": 1800,
+      "snap": {
+        "120": 728517,
+        "360": 8292336,
+        "600": 17919987,
+        "1200": 87611158
+      },
+      "errors": []
+    },
+    {
+      "difficulty": "realistisk",
+      "strategy": "stress",
+      "seed": 41007,
+      "months": 1800,
+      "steps": 2697,
+      "reports": 150,
+      "gens": 3,
+      "stops": 896,
+      "decisions": 0,
+      "buys": 0,
+      "firstM": null,
+      "real": -547,
+      "cash": -547,
+      "debt": 0,
+      "properties": 0,
+      "biz": 0,
+      "holding": false,
+      "history": 1800,
+      "snap": {
+        "120": -31587,
+        "360": -16685,
+        "600": -32379,
+        "1200": -30653
+      },
+      "errors": []
+    }
+  ],
+  "suites": [
+    {
+      "name": "tests/regression.cjs",
+      "ok": true,
+      "out": [
+        "8 targeted regression scenarios passed"
+      ]
+    },
+    {
+      "name": "tests/leader.cjs",
+      "ok": true,
+      "out": [
+        "8 leader scenarios passed"
+      ]
+    },
+    {
+      "name": "tests/v40.cjs",
+      "ok": true,
+      "out": [
+        "V40 targeted regression passed"
+      ]
+    },
+    {
+      "name": "tests/v41.cjs",
+      "ok": true,
+      "out": [
+        "6 V41 checks passed"
+      ]
+    }
+  ]
+}
