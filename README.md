@@ -83,3 +83,6 @@ Kilde: tests/stress43.cjs, frø 430600–430649, kjørt i tre grupper (0–14, 1
 
 ## V43.2 – Eierskap og finans
 Simulerte eksterne minoritetsandeler (10/25/49 %, uten operativ kontroll); verdi og utbytte inngår i holding og avviklingsoppgjør. Fusjon av to gjeldfrie datterselskaper i samme bransje/region, samlet nivå maks 5; overfører reserve og bokført kapital, belaster fusjonsgebyr. Konsernavdelinger er organisatoriske, ikke selvstendige juridiske underholdinger. Sverige/Europa påvirker inntekter og driftskostnader. Konkurrerende boliglånstilbud med kredittscore, flytende/fastrente (3/5/10 år) og faktiske rentebetalinger. Valgfritt seniorledermandat for ekspansjon og bankbytte. Regionale leie- og tomgangsforskjeller. Ikke full IPO, arvefordeling eller juridisk konsernstruktur. tests/v432.cjs.
+
+## V43.3 – Kapital og familie
+Forenklet emisjon i gjeldfrie, lønnsomme datterselskaper; minst 51 % kontroll, ekstern eierandel trekkes fra egenkapital og utbytte fordeles forholdsmessig. Ingen ekstern børs. Interne lån og kapitalinnskudd sperret for deleide selskaper. Oppkjøpstilbud, byggeprosjekter og arvevalg for fri privat likviditet. tests/v433.cjs.
