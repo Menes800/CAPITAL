@@ -74,3 +74,6 @@ Skalerte lederhonorarer og administrasjonskostnader, 3 % bonus av positiv regist
 
 ## V43.0 – Første integrerte utvidelse
 Fire nye bransjer og tre yrker, simulerte konkurrenter og markedsandeler, etterspørsel som påvirker driftsinntekter, teknologiutvikling med kostnad og avkastning, valgfritt utviklingsbudsjett for seniorleder, reelt egenkapitalmål som begrenser automatiske oppkjøp, privat fondsforvalter, varslingssenter, sammenligning av lagringer, valgfritt økonomisk helsepanel og automatisk generasjonsskifte. Eksisterende eiendeler og historikk beholdes. Dette er en delutgivelse, ikke alle 43 planpunkter. Deleierskap, fusjoner, underholding, børsnotering, utlandsdrift, banktilbud/fastrente og full familieøkonomi gjenstår. Ingen fysisk mobiltest. Backup: backup-v42.
+
+## V43.1 – Forvaltning og oppfølging
+Valgfri eiendomsforvalter med løpende honorar, automatisk utleie og vedlikehold innen fri kapital. Forenklet husholdningsbudsjett for partner og barn; nullstilles ved generasjonsskifte, ingen modell for partnerinntekt eller arvefordeling. Automatisk porteføljestyring reduserer aksjeandel i krise/resesjon. Tolv måneders lederoversikt med registrert holdingresultat, kostnader og kapitaljustert formuesendring (ikke kausal lederavkastning). Dette er fortsatt en delutgivelse av V43-planen. Ingen fysisk mobiltest.
