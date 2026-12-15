@@ -1,5 +1,5 @@
 {
-  "version": "41.1",
-  "build": 4110,
-  "notes": "Valgfri pause ved årsrapport. Årsrapportene lagres fortsatt automatisk."
+  "version": "42.0",
+  "build": 4200,
+  "notes": "Skalerte lederkostnader, resultatbonus, kostnadspause, konkurranse og valgfri automatisk hendelseshåndtering."
 }

@@ -68,3 +68,6 @@ Velg leder og strategi i Holding → Administrer autopilot → Lagre og aktiver 
 
 ## V41.1 – Valgfri årspause
 Innstillinger → Spillvalg → Pause ved årsrapport. Standard på, kan slås av også direkte fra årsrapporten. Årsrapport og januaroppgjør beholdes; tiden fortsetter når pausen er av. Andre obligatoriske hendelser påvirkes ikke. Innstillingen lagres lokalt. Ingen endring i lagringsskjema. Eksisterende regresjonstester og syv målrettede kontroller i tests/annual-pause.cjs bestod. Ikke fysisk mobiltestet.
+
+## V42.0 – Balanse og krisestyring
+Skalerte lederhonorarer og administrasjonskostnader, 3 % bonus av positiv registrert kontantstrøm etter avdrag (begrenset til opptjent overskudd, fri reserve og to månedshonorarer). Automatisk strategimandat kan sette leder på kostnadspause, nedgradere og gjenansette innen eksisterende autorisasjon. Samme bransje får moderat konkurransefradrag ved flere egne selskaper. Redusert nominell markedsdrift og regimeeffekt. Innstillinger → Spillvalg → Håndter hendelser automatisk: konservative valg uten nye lån, av som standard. Årsrapporter beholdes; generasjon og betalingsstans krever fortsatt valg. Eksisterende lagringsskjema beholdes. Tester: tidligere regresjonstester og tests/v42.cjs. Ingen fysisk mobiltest. Backup: backup-v41.1.
