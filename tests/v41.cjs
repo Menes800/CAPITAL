@@ -1,0 +1,11 @@
+const fs=require("node:fs");
+const E=Function(fs.readFileSync(require("node:path").join(__dirname,"..","engine.js"),"utf8")+"\nreturn engine()")();
+function testV41(E){
+const ok=(v,m)=>{if(!v)throw Error(m)};
+function setup(cash,manager,profile,finance=false){let g=E.initial("lett");g.cash=cash*1.5+35000;ok(!E.holdingAction(g),"holding");ok(!E.holdingMove(g,"deposit",cash),"deposit");ok(!E.holdingConfigure(g,"Test",manager,"balanced",30),"manager");ok(!E.applyLeaderProfile(g,profile,finance),"profile");return g}
+function run(g,n){let target=g.months+n,steps=0,actions=0;while(g.months<target&&steps++<n*4+100){if(g.reportDue)E.acknowledgeYear(g);if(g.decisionDue)E.resolveDilemma(g,"decline");if(g.generationDue)E.inherit(g);if(g.insolvent){E.rescue(g,"holding");if(g.insolvent)E.settle(g);if(g.insolvent)break}let prev=g.months;E.advance(g,30);if(g.months>prev)actions+=g.holdco.leaderReview?.actions||0;ok(Number.isFinite(E.net(g)),"finite net worth");ok(g.holdco.growthFund>=0,"growth reserve nonnegative")}return {months:g.months,actions,companies:g.biz.filter(b=>b.group).length,properties:g.props.filter(p=>p.group).length,stocks:Object.keys(g.holdco.hold).length,holding:g.holding,net:Math.round(E.net(g)),loans:E.loans(g).filter(x=>x.corporate).length}}
+let seed=41001;Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296};let out=[];
+for(let profile of ["safe","balanced","growth"]){for(let manager of ["junior","senior"]){let g=setup(5000000,manager,profile),r=run(g,24);ok(r.months===24,"24 months "+profile);ok(r.stocks>0,"invest "+profile);ok(profile!=="safe"||!r.companies&&!r.properties,"safe no acquisitions");ok(!r.loans,"no unapproved loans");if(profile!=="safe")ok(r.companies+r.properties>0,"real acquisition "+profile+" "+manager);out.push({profile,manager,...r})}}
+let g=setup(2000000,"senior","growth");E.setMandate(g,{limit:0});ok(!g.holdco.autoProfile,"manual override");let r=run(g,3);ok(!r.stocks&&!r.companies&&!r.properties,"zero mandate");g=setup(1000000,"senior","safe");let n=E.net(g),m=E.migrate(JSON.parse(JSON.stringify(g)));ok(Math.abs(E.net(m)-n)<.01&&m.holdco.autoProfile==="safe","migration");return out;
+}
+console.log(JSON.stringify(testV41(E),null,2));
