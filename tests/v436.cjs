@@ -1,0 +1,4 @@
+const fs=require("node:fs");
+const E=Function(fs.readFileSync(require("node:path").join(__dirname,"..","engine.js"),"utf8")+"\nreturn engine()")();
+function test436(E){let g=E.initial("lett");g.cash=2e7;const ok=(v,m)=>{if(!v)throw Error(m)};ok(!E.holdingAction(g),"hold");ok(!E.holdingMove(g,"deposit",1e7),"deposit");let n=E.net(g);ok(!E.buyPortfolio(g,"studio",3)&&g.props.length===3,"portfolio");let count=g.props.length;ok(!!E.buyPortfolio(g,"warehouse",5)&&g.props.length===count,"atomic failure");ok(!E.holdingConfigure(g,"Test","senior","balanced",30),"leader");let fee=E.leaderFee(g);ok(!E.setManagerProfile(g,"operations",true)&&E.leaderFee(g)>fee,"profile fee");ok(!E.setManagerProfile(g,"general",false),"reset profile");E.advance(g,30,false,true,true);ok(Number.isFinite(E.net(g)),"finite");return "V43.6 targeted checks passed"}
+console.log(test436(E));

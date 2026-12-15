@@ -34,3 +34,6 @@ body{background:var(--bg);color:var(--text)}h1,.net{font-family:-apple-system,Bl
 
 /* V40: key decisions on existing pages; supporting details collapsed. */
 .phase-line{display:flex;flex-direction:column;gap:3px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:650}.phase-line small{font-size:11px;font-weight:400;color:var(--muted)}.choice-stack{display:grid;gap:8px;margin:12px 0}.choice-stack button{width:100%;min-height:44px;text-align:left;padding:10px 12px}.job-offer{border:1px solid var(--line);padding:12px;border-radius:12px}.panel details summary{cursor:pointer;min-height:38px;padding:10px 0;font-weight:650}.panel details+details{border-top:1px solid var(--line)}.panel details .choice-stack{margin-bottom:10px}.panel .job-offer{margin:8px 0}.panel select{max-width:100%}.panel h3{margin:10px 0 6px}
+
+/* V43.6: hierarchy and compact finance cards */
+.v43-tree{display:grid;gap:10px;margin:12px 0;padding-left:12px;border-left:2px solid currentColor}.v43-tree .panel{margin:0}.v43-tree h3{margin-top:0}.v43-tree .line{overflow-wrap:anywhere}

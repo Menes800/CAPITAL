@@ -86,3 +86,6 @@ Simulerte eksterne minoritetsandeler (10/25/49 %, uten operativ kontroll); verdi
 
 ## V43.3 – Kapital og familie
 Forenklet emisjon i gjeldfrie, lønnsomme datterselskaper; minst 51 % kontroll, ekstern eierandel trekkes fra egenkapital og utbytte fordeles forholdsmessig. Ingen ekstern børs. Interne lån og kapitalinnskudd sperret for deleide selskaper. Oppkjøpstilbud, byggeprosjekter og arvevalg for fri privat likviditet. tests/v433.cjs.
+
+## V43.6 – Samlet utvidelse
+Porteføljekjøp (2–5 like eiendommer, kontant, atomisk), tre lederprofiler med honorar og spesialisering, valgfri automatisk profilbytte etter negativt årsresultat, kontantstrømgraf, månedsbudsjett på/av på forsiden, utvidede milepæler og avdelingsstruktur. Alle V43.2–43.3-funksjoner inkludert. **Avgrensninger:** emisjon er ikke full børsnotering/handel, konsernavdelinger er ikke juridiske underholdinger, lederprofiler er ikke individuelle personer, utenlandsmodellen er forenklet, arvefordeling omfatter fri likviditet, ikke full juridisk arveplan. Ingen full bankdrift eller selvstendige AI-konkurrenter. Ingen full UI-redesign eller fysisk mobiltest. tests/v436.cjs.
