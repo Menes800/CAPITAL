@@ -77,3 +77,6 @@ Fire nye bransjer og tre yrker, simulerte konkurrenter og markedsandeler, etters
 
 ## V43.1 – Forvaltning og oppfølging
 Valgfri eiendomsforvalter med løpende honorar, automatisk utleie og vedlikehold innen fri kapital. Forenklet husholdningsbudsjett for partner og barn; nullstilles ved generasjonsskifte, ingen modell for partnerinntekt eller arvefordeling. Automatisk porteføljestyring reduserer aksjeandel i krise/resesjon. Tolv måneders lederoversikt med registrert holdingresultat, kostnader og kapitaljustert formuesendring (ikke kausal lederavkastning). Dette er fortsatt en delutgivelse av V43-planen. Ingen fysisk mobiltest.
+
+### Testresultater for V43.1
+Kilde: tests/stress43.cjs, frø 430600–430649, kjørt i tre grupper (0–14, 15–34, 35–49). Alle 50 forløp fullførte 1800 måneder: 90 000 månedsoppgjør, 7500 unike årsrapporter, 0 uventede rapport-/hendelsespauser og 0 motorkrasj. 25 av 30 opprinnelige holdingselskaper overlevde, 5 ble avviklet, 9 private gjeldsoppgjør. Ingen konsernlån uten tillatelse i disse testene. Maks observert 26 datterselskaper og 18 eiendommer (ikke nødvendigvis samtidig). Alle eksisterende regresjonsskript og nye v43.cjs/v431.cjs bestod; app.js syntakskontroll bestod. Ikke nettleser- eller fysisk mobiltest. Langsiktig formuesvekst varierer fortsatt kraftig. Kjør på nytt med `node tests/stress43.cjs`.
